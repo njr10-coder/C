@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>C Programming</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Courier+Prime&amp;family=Lora:wght@400;600&amp;display=swap"><style>:root{--paper:#fbf7ee;--ink:#2a2622;--mut:#7a7166;--line:#d9cfbd;--pen:#b3261e;--cb:#fffdf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1d1b18;--ink:#e9e3d6;--mut:#a39a8a;--line:#3a352e;--pen:#ff8a7a;--cb:#262320}}
+:root[data-theme="dark"]{--paper:#1d1b18;--ink:#e9e3d6;--mut:#a39a8a;--line:#3a352e;--pen:#ff8a7a;--cb:#262320}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Lora,Georgia,"Times New Roman",serif}
+.page{max-width:760px;margin:0 auto;padding:36px 20px 40px 28px;border-left:2px solid var(--pen);margin-left:max(12px,calc(50% - 400px))}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-size:26px;margin:0}
+h1{font-size:44px;margin:0 0 6px;line-height:1.1;font-weight:600}
+.sub{color:var(--mut);margin:0 0 26px}
+.idx{border:1px dashed var(--line);padding:12px 18px;margin-bottom:40px}
+.idx h3{margin:0 0 6px;font-size:18px;font-weight:600}
+.idx ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.idx li{margin:3px 0}.idx a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.idx a:hover{color:var(--pen)}.idx span{color:var(--pen);font-family:"Courier Prime",monospace;font-size:14px;margin-right:4px}
+h2{font-size:27px;margin:48px 0 14px;font-weight:600;text-decoration:underline wavy var(--pen) 1px;text-underline-offset:7px}
+.prog{margin-bottom:34px}
+.q{margin:0 0 8px;font-size:19px}.q small{color:var(--pen);font-size:15px;font-weight:600}
+.code{position:relative}
+pre{margin:0;overflow-x:auto;font:14.5px/1.5 "Courier Prime","Courier New",monospace;tab-size:4}
+.code pre{background:var(--cb);border:1px solid var(--line);padding:12px 14px}
+.cp{position:absolute;top:6px;right:6px;background:none;border:1px solid var(--line);color:var(--mut);font:13px "Courier Prime",monospace;padding:1px 8px;cursor:pointer}
+.cp:hover{color:var(--pen);border-color:var(--pen)}
+.lbl{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-size:22px;margin:8px 0 2px}
+.term{background:#1b1b1b;color:#e8e6df;padding:12px 14px;max-height:340px;overflow:auto}
+.term b{color:#ffd479;font-weight:400}
+footer{margin-top:50px;padding-top:18px;border-top:2px solid var(--ink)}
+footer .code pre{font-size:14px}
+@media (max-width:600px){.idx ol{columns:1}h1{font-size:34px}.page{margin-left:8px;padding-left:16px}pre{font-size:13px}}</style></head><body><div class="page"><p class="hand">C Programming</p><p class="sub">26 programs in 13 topics, each with its code and output.</p><div class="idx"><h3>Index</h3><ol><li><a href="#topic-1"><span>01</span> Simple C Programs</a></li><li><a href="#topic-2"><span>02</span> If-Else Statement</a></li><li><a href="#topic-3"><span>03</span> Switch-Case Statement</a></li><li><a href="#topic-4"><span>04</span> While Loop</a></li><li><a href="#topic-5"><span>05</span> Do-While Loop</a></li><li><a href="#topic-6"><span>06</span> For Loop</a></li><li><a href="#topic-7"><span>07</span> Array</a></li><li><a href="#topic-8"><span>08</span> String</a></li><li><a href="#topic-9"><span>09</span> Function (Without Argument And Without Return Value)</a></li><li><a href="#topic-10"><span>10</span> Function (With Argument And Without Return Value)</a></li><li><a href="#topic-11"><span>11</span> Function (Without Argument And With Return Value)</a></li><li><a href="#topic-12"><span>12</span> Function (With Argument And With Return Value)</a></li><li><a href="#topic-13"><span>13</span> Structure</a></li></ol></div><section id="topic-1"><h2>1. Simple C Programs</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to calculate the sum, difference, product, and quotient of two numbers.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+
+    printf("Sum = %d\n", a + b);
+    printf("Difference = %d\n", a - b);
+    printf("Product = %d\n", a * b);
+
+    if(b != 0)
+        printf("Quotient = %.2f", (float)a / b);
+    else
+        printf("Division not possible");
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter two numbers: <b>12 4
+</b>Sum = 16
+Difference = 8
+Product = 48
+Quotient = 3.00</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to calculate the area and perimeter of a rectangle.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    float length, breadth;
+
+    printf("Enter length and breadth: ");
+    scanf("%f %f", &amp;length, &amp;breadth);
+
+    printf("Area = %.2f\n", length * breadth);
+    printf("Perimeter = %.2f", 2 * (length + breadth));
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter length and breadth: <b>5.5 3
+</b>Area = 16.50
+Perimeter = 17.00</pre></div></section><section id="topic-2"><h2>2. If-Else Statement</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to check whether a given number is even or odd.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n % 2 == 0)
+        printf("Even number");
+    else
+        printf("Odd number");
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>7
+</b>Odd number</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to check whether a student has passed or failed based on marks (assuming 40 marks as the passing criteria).</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int marks;
+    printf("Enter marks: ");
+    scanf("%d", &amp;marks);
+
+    if(marks &gt;= 40)
+        printf("Pass");
+    else
+        printf("Fail");
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter marks: <b>56
+</b>Pass</pre></div></section><section id="topic-3"><h2>3. Switch-Case Statement</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to create a simple calculator using switch-case for addition, subtraction, multiplication, and division.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int a, b, choice;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+
+    printf("1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n");
+    printf("Enter your choice: ");
+    scanf("%d", &amp;choice);
+
+    switch(choice)
+    {
+        case 1:
+            printf("Sum = %d", a + b);
+            break;
+        case 2:
+            printf("Difference = %d", a - b);
+            break;
+        case 3:
+            printf("Product = %d", a * b);
+            break;
+        case 4:
+            if(b != 0)
+                printf("Quotient = %.2f", (float)a / b);
+            else
+                printf("Division not possible");
+            break;
+        default:
+            printf("Invalid choice");
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter two numbers: <b>20 5
+</b>1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+Enter your choice: <b>4
+</b>Quotient = 4.00</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to display the name of a day based on a number from 1 to 7.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int day;
+    printf("Enter a number (1-7): ");
+    scanf("%d", &amp;day);
+
+    switch(day)
+    {
+        case 1: printf("Sunday"); break;
+        case 2: printf("Monday"); break;
+        case 3: printf("Tuesday"); break;
+        case 4: printf("Wednesday"); break;
+        case 5: printf("Thursday"); break;
+        case 6: printf("Friday"); break;
+        case 7: printf("Saturday"); break;
+        default: printf("Invalid day");
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number (1-7): <b>3
+</b>Tuesday</pre></div></section><section id="topic-4"><h2>4. While Loop</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to print the numbers from 1 to 10 using a while loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int i = 1;
+
+    while(i &lt;= 10)
+    {
+        printf("%d\n", i);
+        i++;
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to find the sum of the first 10 natural numbers using a while loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int i = 1, sum = 0;
+
+    while(i &lt;= 10)
+    {
+        sum = sum + i;
+        i++;
+    }
+
+    printf("Sum = %d", sum);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Sum = 55</pre></div></section><section id="topic-5"><h2>5. Do-While Loop</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to print the numbers from 10 to 1 using a do-while loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int i = 10;
+
+    do
+    {
+        printf("%d\n", i);
+        i--;
+    }
+    while(i &gt;= 1);
+}</code></pre></div><p class="lbl">output</p><pre class="term">10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to find the factorial of a given number using a do-while loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int n, i = 1;
+    long long fact = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n &lt; 0)
+        printf("Factorial is not defined");
+    else
+    {
+        do
+        {
+            fact = fact * i;
+            i++;
+        }
+        while(i &lt;= n);
+
+        printf("Factorial = %lld", fact);
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>5
+</b>Factorial = 120</pre></div></section><section id="topic-6"><h2>6. For Loop</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to print the multiplication table of a given number using a for loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int n, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    for(i = 1; i &lt;= 10; i++)
+    {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>7
+</b>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to find the sum of all even numbers from 1 to 100 using a for loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int i, sum = 0;
+
+    for(i = 2; i &lt;= 100; i = i + 2)
+    {
+        sum = sum + i;
+    }
+
+    printf("Sum = %d", sum);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Sum = 2550</pre></div></section><section id="topic-7"><h2>7. Array</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to input 10 numbers into an array and display them in ascending order.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int a[10], i, j, temp;
+
+    printf("Enter 10 numbers:\n");
+
+    for(i = 0; i &lt; 10; i++)
+        scanf("%d", &amp;a[i]);
+
+    for(i = 0; i &lt; 10; i++)
+    {
+        for(j = i + 1; j &lt; 10; j++)
+        {
+            if(a[i] &gt; a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+
+    printf("Ascending order:\n");
+
+    for(i = 0; i &lt; 10; i++)
+        printf("%d ", a[i]);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter 10 numbers:
+<b>45 12 89 3 27 61 8 99 34 50
+</b>Ascending order:
+3 8 12 27 34 45 50 61 89 99 </pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to add two 3×3 matrices and display the resultant matrix.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int a[3][3], b[3][3], c[3][3];
+    int i, j;
+
+    printf("Enter first matrix:\n");
+    for(i = 0; i &lt; 3; i++)
+        for(j = 0; j &lt; 3; j++)
+            scanf("%d", &amp;a[i][j]);
+
+    printf("Enter second matrix:\n");
+    for(i = 0; i &lt; 3; i++)
+        for(j = 0; j &lt; 3; j++)
+            scanf("%d", &amp;b[i][j]);
+
+    printf("Resultant matrix:\n");
+    for(i = 0; i &lt; 3; i++)
+    {
+        for(j = 0; j &lt; 3; j++)
+        {
+            c[i][j] = a[i][j] + b[i][j];
+            printf("%d ", c[i][j]);
+        }
+        printf("\n");
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter first matrix:
+<b>1 2 3
+4 5 6
+7 8 9
+</b>Enter second matrix:
+<b>9 8 7
+6 5 4
+3 2 1
+</b>Resultant matrix:
+10 10 10 
+10 10 10 
+10 10 10 
+</pre></div></section><section id="topic-8"><h2>8. String</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to find the length of a string without using the strlen() function.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    char str[100];
+    int i = 0;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", str);
+
+    while(str[i] != '\0')
+    {
+        i++;
+    }
+
+    printf("Length = %d", i);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a string: <b>Programming in C
+</b>Length = 16</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to reverse a given string.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    char str[100], temp;
+    int i, length = 0;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", str);
+
+    while(str[length] != '\0')
+        length++;
+
+    for(i = 0; i &lt; length / 2; i++)
+    {
+        temp = str[i];
+        str[i] = str[length - 1 - i];
+        str[length - 1 - i] = temp;
+    }
+
+    printf("Reversed string = %s", str);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a string: <b>Hello World
+</b>Reversed string = dlroW olleH</pre></div></section><section id="topic-9"><h2>9. Function (Without Argument And Without Return Value)</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program using a function to find the sum of two numbers.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void sum()
+{
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+
+    printf("Sum = %d", a + b);
+}
+
+void main()
+{
+    sum();
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter two numbers: <b>15 25
+</b>Sum = 40</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program using a function to find the factorial of a given number.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void factorial()
+{
+    int n, i;
+    long long fact = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n &lt; 0)
+    {
+        printf("Factorial is not defined");
+        return;
+    }
+
+    for(i = 1; i &lt;= n; i++)
+        fact = fact * i;
+
+    printf("Factorial = %lld", fact);
+}
+
+void main()
+{
+    factorial();
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>6
+</b>Factorial = 720</pre></div></section><section id="topic-10"><h2>10. Function (With Argument And Without Return Value)</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program using a function to check whether a given number is even or odd.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void check(int n)
+{
+    if(n % 2 == 0)
+        printf("Even number");
+    else
+        printf("Odd number");
+}
+
+void main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    check(n);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>10
+</b>Even number</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program using a function to find the largest among three numbers.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void largest(int a, int b, int c)
+{
+    if(a &gt;= b &amp;&amp; a &gt;= c)
+        printf("Largest = %d", a);
+    else if(b &gt;= a &amp;&amp; b &gt;= c)
+        printf("Largest = %d", b);
+    else
+        printf("Largest = %d", c);
+}
+
+void main()
+{
+    int a, b, c;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+
+    largest(a, b, c);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter three numbers: <b>23 78 45
+</b>Largest = 78</pre></div></section><section id="topic-11"><h2>11. Function (Without Argument And With Return Value)</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program using a function to calculate and return the area of a circle.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+float area()
+{
+    float r;
+
+    printf("Enter radius: ");
+    scanf("%f", &amp;r);
+
+    return 3.14 * r * r;
+}
+
+void main()
+{
+    float result;
+
+    result = area();
+
+    printf("Area of circle = %.2f", result);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter radius: <b>7
+</b>Area of circle = 153.86</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program using a function to calculate and return the sum of the first N natural numbers.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int sum()
+{
+    int n, i, s = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    for(i = 1; i &lt;= n; i++)
+        s = s + i;
+
+    return s;
+}
+
+void main()
+{
+    int result;
+
+    result = sum();
+
+    printf("Sum = %d", result);
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>10
+</b>Sum = 55</pre></div></section><section id="topic-12"><h2>12. Function (With Argument And With Return Value)</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program using a function to calculate and return the factorial of a given number.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+long long factorial(int n)
+{
+    int i;
+    long long fact = 1;
+
+    for(i = 1; i &lt;= n; i++)
+        fact = fact * i;
+
+    return fact;
+}
+
+void main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n &lt; 0)
+        printf("Factorial is not defined");
+    else
+        printf("Factorial = %lld", factorial(n));
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>5
+</b>Factorial = 120</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program using a function to check whether a given number is prime or not.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int prime(int n)
+{
+    int i;
+
+    if(n &lt;= 1)
+        return 0;
+
+    for(i = 2; i &lt;= n / 2; i++)
+    {
+        if(n % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
+
+void main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(prime(n))
+        printf("Prime number");
+    else
+        printf("Not a prime number");
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter a number: <b>17
+</b>Prime number</pre></div></section><section id="topic-13"><h2>13. Structure</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program using a structure to store and display the ID, name, class, and marks in three subjects of 10 students.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct student
+{
+    int id;
+    char name[50];
+    char class[20];
+    float marks[3];
+};
+
+void main()
+{
+    struct student s[10];
+    int i, j;
+
+    for(i = 0; i &lt; 10; i++)
+    {
+        printf("Enter details of student %d:\n", i + 1);
+
+        printf("Enter ID: ");
+        scanf("%d", &amp;s[i].id);
+
+        printf("Enter name: ");
+        scanf(" %[^\n]", s[i].name);
+
+        printf("Enter class: ");
+        scanf(" %[^\n]", s[i].class);
+
+        for(j = 0; j &lt; 3; j++)
+        {
+            printf("Enter marks in subject %d: ", j + 1);
+            scanf("%f", &amp;s[i].marks[j]);
+        }
+    }
+
+    printf("\nStudent Details:\n");
+
+    for(i = 0; i &lt; 10; i++)
+    {
+        printf("\nID: %d\n", s[i].id);
+        printf("Name: %s\n", s[i].name);
+        printf("Class: %s\n", s[i].class);
+
+        for(j = 0; j &lt; 3; j++)
+            printf("Subject %d Marks: %.2f\n", j + 1, s[i].marks[j]);
+    }
+}</code></pre></div><p class="lbl">output</p><pre class="term">Enter details of student 1:
+Enter ID: <b>101
+</b>Enter name: <b>Aarav Sharma
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>60
+</b>Enter marks in subject 2: <b>55
+</b>Enter marks in subject 3: <b>50
+</b>Enter details of student 2:
+Enter ID: <b>102
+</b>Enter name: <b>Sita Rai
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>67
+</b>Enter marks in subject 2: <b>66
+</b>Enter marks in subject 3: <b>63
+</b>Enter details of student 3:
+Enter ID: <b>103
+</b>Enter name: <b>Rohan Thapa
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>74
+</b>Enter marks in subject 2: <b>77
+</b>Enter marks in subject 3: <b>76
+</b>Enter details of student 4:
+Enter ID: <b>104
+</b>Enter name: <b>Anita Gurung
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>81
+</b>Enter marks in subject 2: <b>88
+</b>Enter marks in subject 3: <b>89
+</b>Enter details of student 5:
+Enter ID: <b>105
+</b>Enter name: <b>Bikash Limbu
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>88
+</b>Enter marks in subject 2: <b>59
+</b>Enter marks in subject 3: <b>57
+</b>Enter details of student 6:
+Enter ID: <b>106
+</b>Enter name: <b>Pooja Karki
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>60
+</b>Enter marks in subject 2: <b>70
+</b>Enter marks in subject 3: <b>70
+</b>Enter details of student 7:
+Enter ID: <b>107
+</b>Enter name: <b>Sanjay Chaudhary
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>67
+</b>Enter marks in subject 2: <b>81
+</b>Enter marks in subject 3: <b>83
+</b>Enter details of student 8:
+Enter ID: <b>108
+</b>Enter name: <b>Nisha Shrestha
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>74
+</b>Enter marks in subject 2: <b>92
+</b>Enter marks in subject 3: <b>51
+</b>Enter details of student 9:
+Enter ID: <b>109
+</b>Enter name: <b>Kiran Magar
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>81
+</b>Enter marks in subject 2: <b>63
+</b>Enter marks in subject 3: <b>64
+</b>Enter details of student 10:
+Enter ID: <b>110
+</b>Enter name: <b>Dipesh Adhikari
+</b>Enter class: <b>BCA-1
+</b>Enter marks in subject 1: <b>88
+</b>Enter marks in subject 2: <b>74
+</b>Enter marks in subject 3: <b>77
+</b>
+Student Details:
+
+ID: 101
+Name: Aarav Sharma
+Class: BCA-1
+Subject 1 Marks: 60.00
+Subject 2 Marks: 55.00
+Subject 3 Marks: 50.00
+
+ID: 102
+Name: Sita Rai
+Class: BCA-1
+Subject 1 Marks: 67.00
+Subject 2 Marks: 66.00
+Subject 3 Marks: 63.00
+
+ID: 103
+Name: Rohan Thapa
+Class: BCA-1
+Subject 1 Marks: 74.00
+Subject 2 Marks: 77.00
+Subject 3 Marks: 76.00
+
+ID: 104
+Name: Anita Gurung
+Class: BCA-1
+Subject 1 Marks: 81.00
+Subject 2 Marks: 88.00
+Subject 3 Marks: 89.00
+
+ID: 105
+Name: Bikash Limbu
+Class: BCA-1
+Subject 1 Marks: 88.00
+Subject 2 Marks: 59.00
+Subject 3 Marks: 57.00
+
+ID: 106
+Name: Pooja Karki
+Class: BCA-1
+Subject 1 Marks: 60.00
+Subject 2 Marks: 70.00
+Subject 3 Marks: 70.00
+
+ID: 107
+Name: Sanjay Chaudhary
+Class: BCA-1
+Subject 1 Marks: 67.00
+Subject 2 Marks: 81.00
+Subject 3 Marks: 83.00
+
+ID: 108
+Name: Nisha Shrestha
+Class: BCA-1
+Subject 1 Marks: 74.00
+Subject 2 Marks: 92.00
+Subject 3 Marks: 51.00
+
+ID: 109
+Name: Kiran Magar
+Class: BCA-1
+Subject 1 Marks: 81.00
+Subject 2 Marks: 63.00
+Subject 3 Marks: 64.00
+
+ID: 110
+Name: Dipesh Adhikari
+Class: BCA-1
+Subject 1 Marks: 88.00
+Subject 2 Marks: 74.00
+Subject 3 Marks: 77.00
+</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program using a structure to store the details of 10 employees, including ID, name, designation, and salary for five months. Calculate the total salary of each employee and display the details of the employee who received the highest total salary.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+
+struct employee
+{
+    int id;
+    char name[50];
+    char designation[50];
+    float salary[5];
+    float total;
+};
+
+void main()
+{
+    struct employee e[10];
+    int i, j, max = 0;
+
+    for(i = 0; i &lt; 10; i++)
+    {
+        e[i].total = 0;
+
+        printf("\nEnter details of employee %d:\n", i + 1);
+
+        printf("Enter ID: ");
+        scanf("%d", &amp;e[i].id);
+
+        printf("Enter name: ");
+        scanf(" %[^\n]", e[i].name);
+
+        printf("Enter designation: ");
+        scanf(" %[^\n]", e[i].designation);
+
+        for(j = 0; j &lt; 5; j++)
+        {
+            printf("Enter salary for month %d: ", j + 1);
+            scanf("%f", &amp;e[i].salary[j]);
+
+            e[i].total += e[i].salary[j];
+        }
+    }
+
+    for(i = 1; i &lt; 10; i++)
+    {
+        if(e[i].total &gt; e[max].total)
+            max = i;
+    }
+
+    printf("\nEmployee with highest total salary:\n");
+    printf("ID: %d\n", e[max].id);
+    printf("Name: %s\n", e[max].name);
+    printf("Designation: %s\n", e[max].designation);
+    printf("Total Salary: %.2f\n", e[max].total);
+}</code></pre></div><p class="lbl">output</p><pre class="term">
+Enter details of employee 1:
+Enter ID: <b>201
+</b>Enter name: <b>Aarav Sharma
+</b>Enter designation: <b>Manager
+</b>Enter salary for month 1: <b>30000
+</b>Enter salary for month 2: <b>30900
+</b>Enter salary for month 3: <b>31800
+</b>Enter salary for month 4: <b>32700
+</b>Enter salary for month 5: <b>33600
+</b>
+Enter details of employee 2:
+Enter ID: <b>202
+</b>Enter name: <b>Sita Rai
+</b>Enter designation: <b>Developer
+</b>Enter salary for month 1: <b>31700
+</b>Enter salary for month 2: <b>32600
+</b>Enter salary for month 3: <b>33500
+</b>Enter salary for month 4: <b>34400
+</b>Enter salary for month 5: <b>35300
+</b>
+Enter details of employee 3:
+Enter ID: <b>203
+</b>Enter name: <b>Rohan Thapa
+</b>Enter designation: <b>Analyst
+</b>Enter salary for month 1: <b>33400
+</b>Enter salary for month 2: <b>34300
+</b>Enter salary for month 3: <b>35200
+</b>Enter salary for month 4: <b>36100
+</b>Enter salary for month 5: <b>37000
+</b>
+Enter details of employee 4:
+Enter ID: <b>204
+</b>Enter name: <b>Anita Gurung
+</b>Enter designation: <b>Clerk
+</b>Enter salary for month 1: <b>35100
+</b>Enter salary for month 2: <b>36000
+</b>Enter salary for month 3: <b>36900
+</b>Enter salary for month 4: <b>37800
+</b>Enter salary for month 5: <b>38700
+</b>
+Enter details of employee 5:
+Enter ID: <b>205
+</b>Enter name: <b>Bikash Limbu
+</b>Enter designation: <b>Designer
+</b>Enter salary for month 1: <b>36800
+</b>Enter salary for month 2: <b>37700
+</b>Enter salary for month 3: <b>38600
+</b>Enter salary for month 4: <b>30500
+</b>Enter salary for month 5: <b>31400
+</b>
+Enter details of employee 6:
+Enter ID: <b>206
+</b>Enter name: <b>Pooja Karki
+</b>Enter designation: <b>Manager
+</b>Enter salary for month 1: <b>38500
+</b>Enter salary for month 2: <b>30400
+</b>Enter salary for month 3: <b>31300
+</b>Enter salary for month 4: <b>32200
+</b>Enter salary for month 5: <b>33100
+</b>
+Enter details of employee 7:
+Enter ID: <b>207
+</b>Enter name: <b>Sanjay Chaudhary
+</b>Enter designation: <b>Developer
+</b>Enter salary for month 1: <b>31200
+</b>Enter salary for month 2: <b>32100
+</b>Enter salary for month 3: <b>33000
+</b>Enter salary for month 4: <b>33900
+</b>Enter salary for month 5: <b>34800
+</b>
+Enter details of employee 8:
+Enter ID: <b>208
+</b>Enter name: <b>Nisha Shrestha
+</b>Enter designation: <b>Analyst
+</b>Enter salary for month 1: <b>32900
+</b>Enter salary for month 2: <b>33800
+</b>Enter salary for month 3: <b>34700
+</b>Enter salary for month 4: <b>35600
+</b>Enter salary for month 5: <b>36500
+</b>
+Enter details of employee 9:
+Enter ID: <b>209
+</b>Enter name: <b>Kiran Magar
+</b>Enter designation: <b>Clerk
+</b>Enter salary for month 1: <b>34600
+</b>Enter salary for month 2: <b>35500
+</b>Enter salary for month 3: <b>36400
+</b>Enter salary for month 4: <b>37300
+</b>Enter salary for month 5: <b>38200
+</b>
+Enter details of employee 10:
+Enter ID: <b>210
+</b>Enter name: <b>Dipesh Adhikari
+</b>Enter designation: <b>Designer
+</b>Enter salary for month 1: <b>36300
+</b>Enter salary for month 2: <b>37200
+</b>Enter salary for month 3: <b>38100
+</b>Enter salary for month 4: <b>30000
+</b>Enter salary for month 5: <b>30900
+</b>
+Employee with highest total salary:
+ID: 204
+Name: Anita Gurung
+Designation: Clerk
+Total Salary: 184500.00
+</pre></div></section><footer><p class="hand">built by</p><div class="code"><pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    printf("Built by %s, one line at a time.\n", "Nabin Khatiwada");
+}</code></pre></div><p class="lbl">output</p><pre class="term">Built by Nabin Khatiwada, one line at a time.</pre></footer></div><script>document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('code').textContent;
+function ok(){b.textContent='copied';setTimeout(function(){b.textContent='copy'},1400)}
+function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}})});</script></body></html>
