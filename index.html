@@ -237,18 +237,29 @@ void main()
 7 x 8 = 56
 7 x 9 = 63
 7 x 10 = 70
-</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to find the sum of all even numbers from 1 to 100 using a for loop.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+</pre></div><div class="prog"><p class="q"><small>Q2.</small> Write a C program to print the following star pattern using nested for loops.</p><pre class="pat">*
+* *
+* * *
+* * * *
+* * * * *</pre><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
 void main()
 {
-    int i, sum = 0;
+    int i, j;
 
-    for(i = 2; i &lt;= 100; i = i + 2)
+    for(i = 1; i &lt;= 5; i++)
     {
-        sum = sum + i;
+        for(j = 1; j &lt;= i; j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
     }
-
-    printf("Sum = %d", sum);
-}</code></pre></div><p class="lbl">output</p><pre class="term">Sum = 2550</pre></div></section><section id="topic-7"><h2>7. Array</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to input 10 numbers into an array and display them in ascending order.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
+}</code></pre></div><p class="lbl">output</p><pre class="term">* 
+* * 
+* * * 
+* * * * 
+* * * * * 
+</pre></div></section><section id="topic-7"><h2>7. Array</h2><div class="prog"><p class="q"><small>Q1.</small> Write a C program to input 10 numbers into an array and display them in ascending order.</p><div class="code"><button class="cp" type="button">copy</button><pre><code>#include &lt;stdio.h&gt;
 void main()
 {
     int a[10], i, j, temp;
