@@ -39,5 +39,3 @@ Open https://njr10-coder.github.io/C/ in any web browser. That is all.
 - **Compiling**: some compilers (like GCC) give a warning for `void main()`. The programs still run. If you want a clean build, change `void main()` to `int main()` and add `return 0;` back.
 - **Outputs are real**: I compiled and ran every program with sample inputs, so the outputs on the page are what the programs actually print. Your output will differ if you enter different numbers.
 - **Long outputs**: the structure programs (topic 13) store 10 records, so their output is long. On the website it scrolls inside its box.
-
-```
