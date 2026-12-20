@@ -31,7 +31,7 @@ Every topic has two programs. Each program on the page has:
 
 ## How to open it
 
-Open 'https://njr10-coder.github.io/C/' in any web browser. That is all.
+Open https://njr10-coder.github.io/C/ in any web browser. That is all.
 
 ## Things to know
 
