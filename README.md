@@ -40,18 +40,4 @@ Open https://njr10-coder.github.io/C/ in any web browser. That is all.
 - **Outputs are real**: I compiled and ran every program with sample inputs, so the outputs on the page are what the programs actually print. Your output will differ if you enter different numbers.
 - **Long outputs**: the structure programs (topic 13) store 10 records, so their output is long. On the website it scrolls inside its box.
 
-## Built by
-
-```c
-#include <stdio.h>
-void main()
-{
-    printf("Built by %s, one segfault at a time.\n", "Nabin Khatiwada");
-}
-```
-
-Output:
-
-```
-Built by Nabin Khatiwada, one segfault at a time.
 ```
